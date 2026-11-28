@@ -3,8 +3,11 @@ const WEBHOOK_TIMEOUT = parseInt(import.meta.env.VITE_WEBHOOK_TIMEOUT || '30000'
 
 function getMakeWebhookUrl(): string {
   if (!MAKE_WEBHOOK_URL) {
-    throw new Error(
+    console.error(
       'VITE_MAKE_WEBHOOK_URL is not set. Copy .env.example to .env and set your webhook URL.'
+    );
+    throw new Error(
+      "Address reading isn't available right now. Please type the addresses in."
     );
   }
   return MAKE_WEBHOOK_URL;

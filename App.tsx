@@ -71,7 +71,7 @@ export default function App() {
 
       // Show error notification for failed uploads
       if (upload.status === 'failed') {
-        setError(`Failed to extract addresses: ${upload.error || 'Unknown error'}`);
+        setError(upload.error || 'Failed to extract addresses');
         setTimeout(() => setError(null), 5000);
       }
     });
