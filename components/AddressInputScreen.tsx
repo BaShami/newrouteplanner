@@ -1,10 +1,6 @@
-
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { RouteStop, PendingUpload } from '../types';
 import { UploadIcon, AddIcon, RemoveIcon, ArrowRightIcon, TrashIcon, RestoreIcon, CameraIcon } from './Icons';
-import React, { useState, useRef, useEffect } from 'react';
-import { RouteStop } from '../types';
-import { UploadIcon, AddIcon, RemoveIcon, ArrowRightIcon, TrashIcon, RestoreIcon } from './Icons';
 import Spinner from './Spinner';
 import Banner from './Banner';
 import PendingUploadItem from './PendingUploadItem';

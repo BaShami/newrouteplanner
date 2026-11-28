@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppView, RouteStop, RouteOption, PendingUpload } from './types';
 import { getRouteDetails } from './services/geminiService';
+import { UPLOAD_FAILURE_USER_MESSAGE } from './services/webhookService';
 import { uploadQueue } from './utils/uploadQueue';
 import { saveRouteToHistory, getRouteHistory, loadRouteFromHistory, SavedRoute } from './utils/routeHistory';
 import AddressInputScreen from './components/AddressInputScreen';
@@ -71,7 +72,7 @@ export default function App() {
 
       // Show error notification for failed uploads
       if (upload.status === 'failed') {
-        setError(`Failed to extract addresses: ${upload.error || 'Unknown error'}`);
+        setError(upload.error || UPLOAD_FAILURE_USER_MESSAGE);
         setTimeout(() => setError(null), 5000);
       }
     });
@@ -262,50 +263,6 @@ export default function App() {
     }
   };
 
-  const renderView = () => {
-    switch (currentView) {
-      case AppView.REVIEW:
-        return (
-          <ReviewScreen
-            stops={stops}
-            removeStop={removeStop}
-            reorderStops={reorderStops}
-            calculateRoute={() => calculateRoute()}
-            goBack={() => setCurrentView(AppView.INPUT)}
-            isLoading={isLoading}
-          />
-        );
-      case AppView.RESULT:
-        return (
-          <RouteResultScreen
-            routeOptions={routeOptions}
-            selectedRouteIndex={selectedRouteIndex}
-            selectRoute={selectRoute}
-            displayedStops={getStopsForDisplay(routeOptions[selectedRouteIndex], stops)}
-            startOver={startOver}
-            addStopToRoute={addStopToRoute}
-            isLoading={isLoading}
-            saveRoute={saveRoute}
-          />
-        );
-      case AppView.INPUT:
-      default:
-        return (
-          <AddressInputScreen
-            stops={stops}
-            addStop={addStop}
-            removeStop={removeStop}
-            clearStops={clearStops}
-            handleImageUpload={handleImageUpload}
-            proceedToReview={proceedToReview}
-            isLoading={isLoading}
-            savedRouteExists={savedRouteExists}
-            loadRoute={loadRoute}
-          />
-        );
-    }
-  };
-
   return (
     <>
       <div className={`fixed inset-0 z-50 flex items-center justify-center bg-brand-text transition-opacity duration-700 ease-in-out ${showSplashScreen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
@@ -325,7 +282,7 @@ export default function App() {
                 <svg className="fill-current h-6 w-6 text-red-500" role="button" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><title>Close</title><path d="M14.348 14.849a1.2 1.2 0 0 1-1.697 0L10 11.819l-2.651 3.029a1.2 1.2 0 1 1-1.697-1.697l2.758-3.15-2.759-3.152a1.2 1.2 0 1 1 1.697-1.697L10 8.183l2.651-3.031a1.2 1.2 0 1 1 1.697 1.697l-2.758 3.152 2.758 3.15a1.2 1.2 0 0 1 0 1.698z"/></svg>
               </button>
             </div>
-          )
+          )}
           {currentView === AppView.INPUT && (
             <AddressInputScreen
               stops={stops}
@@ -365,8 +322,6 @@ export default function App() {
               saveRouteAs={saveRouteAs}
             />
           )}
-          {renderView()}
-           main
         </main>
       </div>
     </>

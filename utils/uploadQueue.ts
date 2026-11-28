@@ -1,5 +1,9 @@
 import { PendingUpload } from '../types';
-import { extractAddressesFromWebhook } from '../services/webhookService';
+import {
+  extractAddressesFromWebhook,
+  MISSING_WEBHOOK_URL_USER_MESSAGE,
+  UPLOAD_FAILURE_USER_MESSAGE,
+} from '../services/webhookService';
 
 const MAX_CONCURRENT_UPLOADS = 5;
 
@@ -69,8 +73,13 @@ class UploadQueue {
       // Update upload with results
       this.updateUploadStatus(id, 'completed', addresses);
     } catch (error) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-      this.updateUploadStatus(id, 'failed', undefined, errorMessage);
+      console.error('Upload address extraction failed:', error);
+      const rawMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      const userMessage =
+        rawMessage === MISSING_WEBHOOK_URL_USER_MESSAGE
+          ? MISSING_WEBHOOK_URL_USER_MESSAGE
+          : UPLOAD_FAILURE_USER_MESSAGE;
+      this.updateUploadStatus(id, 'failed', undefined, userMessage);
     } finally {
       // Remove from processing set
       this.processingUploads.delete(id);

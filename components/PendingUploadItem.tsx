@@ -1,5 +1,6 @@
 import React from 'react';
 import { PendingUpload } from '../types';
+import { UPLOAD_FAILURE_USER_MESSAGE } from '../services/webhookService';
 import { CheckIcon, ErrorIcon, RetryIcon, XIcon } from './Icons';
 import Spinner from './Spinner';
 
@@ -31,7 +32,7 @@ const PendingUploadItem: React.FC<PendingUploadItemProps> = ({ upload, onRetry, 
           ? `Extracted ${count} address${count !== 1 ? 'es' : ''}`
           : 'No addresses found';
       case 'failed':
-        return upload.error || 'Failed to extract addresses';
+        return upload.error || UPLOAD_FAILURE_USER_MESSAGE;
       case 'processing':
         return 'Processing...';
       default:
