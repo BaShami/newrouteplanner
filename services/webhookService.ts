@@ -1,6 +1,14 @@
-
-const MAKE_WEBHOOK_URL = import.meta.env.VITE_MAKE_WEBHOOK_URL || 'https://hook.eu1.make.com/6giojng5kgga0pkdv5e74m2epy7o7evh';
+const MAKE_WEBHOOK_URL = import.meta.env.VITE_MAKE_WEBHOOK_URL as string | undefined;
 const WEBHOOK_TIMEOUT = parseInt(import.meta.env.VITE_WEBHOOK_TIMEOUT || '30000', 10);
+
+function getMakeWebhookUrl(): string {
+  if (!MAKE_WEBHOOK_URL) {
+    throw new Error(
+      'VITE_MAKE_WEBHOOK_URL is not set. Copy .env.example to .env and set your webhook URL.'
+    );
+  }
+  return MAKE_WEBHOOK_URL;
+}
 
 export interface WebhookResponse {
   success?: boolean;
@@ -30,7 +38,7 @@ export async function extractAddressesFromWebhook(
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), WEBHOOK_TIMEOUT);
 
-    const response = await fetch(MAKE_WEBHOOK_URL, {
+    const response = await fetch(getMakeWebhookUrl(), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
