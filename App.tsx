@@ -263,50 +263,6 @@ export default function App() {
     }
   };
 
-  const renderView = () => {
-    switch (currentView) {
-      case AppView.REVIEW:
-        return (
-          <ReviewScreen
-            stops={stops}
-            removeStop={removeStop}
-            reorderStops={reorderStops}
-            calculateRoute={() => calculateRoute()}
-            goBack={() => setCurrentView(AppView.INPUT)}
-            isLoading={isLoading}
-          />
-        );
-      case AppView.RESULT:
-        return (
-          <RouteResultScreen
-            routeOptions={routeOptions}
-            selectedRouteIndex={selectedRouteIndex}
-            selectRoute={selectRoute}
-            displayedStops={getStopsForDisplay(routeOptions[selectedRouteIndex], stops)}
-            startOver={startOver}
-            addStopToRoute={addStopToRoute}
-            isLoading={isLoading}
-            saveRoute={saveRoute}
-          />
-        );
-      case AppView.INPUT:
-      default:
-        return (
-          <AddressInputScreen
-            stops={stops}
-            addStop={addStop}
-            removeStop={removeStop}
-            clearStops={clearStops}
-            handleImageUpload={handleImageUpload}
-            proceedToReview={proceedToReview}
-            isLoading={isLoading}
-            savedRouteExists={savedRouteExists}
-            loadRoute={loadRoute}
-          />
-        );
-    }
-  };
-
   return (
     <>
       <div className={`fixed inset-0 z-50 flex items-center justify-center bg-brand-text transition-opacity duration-700 ease-in-out ${showSplashScreen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
@@ -366,8 +322,6 @@ export default function App() {
               saveRouteAs={saveRouteAs}
             />
           )}
-          {renderView()}
-           main
         </main>
       </div>
     </>
