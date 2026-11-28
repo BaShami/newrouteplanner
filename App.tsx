@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { AppView, RouteStop, RouteOption, PendingUpload } from './types';
 import { getRouteDetails } from './services/geminiService';
+import { UPLOAD_FAILURE_USER_MESSAGE } from './services/webhookService';
 import { uploadQueue } from './utils/uploadQueue';
 import { saveRouteToHistory, getRouteHistory, loadRouteFromHistory, SavedRoute } from './utils/routeHistory';
 import AddressInputScreen from './components/AddressInputScreen';
@@ -71,7 +72,7 @@ export default function App() {
 
       // Show error notification for failed uploads
       if (upload.status === 'failed') {
-        setError(upload.error || 'Failed to extract addresses');
+        setError(upload.error || UPLOAD_FAILURE_USER_MESSAGE);
         setTimeout(() => setError(null), 5000);
       }
     });
